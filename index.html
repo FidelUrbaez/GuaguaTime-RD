@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RutasDR — Rutas entre barrios</title>
+  <meta name="description" content="Calculadora de rutas entre barrios/sectores dominicanos. Funciona 100% en el navegador, offline como PWA.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site" role="banner">
+      <a class="brand" href="#" id="homeLink" aria-label="Ir a inicio">
+        <div class="logo" id="logoBtn">RD</div>
+        <div>
+          <h1>RutasDR</h1>
+          <div class="small">Rutas entre barrios — estimaciones offline</div>
+        </div>
+      </a>
+      <nav class="controls" role="navigation" aria-label="Controles">
+        <div class="i18n-toggle" role="group" aria-label="Idioma">
+          <button id="langBtn" class="small">ES</button>
+        </div>
+        <button id="themeBtn" title="Cambiar tema">🌗</button>
+        <button id="prefsBtn" aria-haspopup="dialog">⚙️</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="grid">
+        <section class="card" aria-labelledby="searchTitle">
+          <h2 id="searchTitle">Buscar ruta</h2>
+          <form class="search" id="searchForm">
+            <div>
+              <label for="origen">Origen</label>
+              <input id="origen" list="barriosList" autocomplete="off" required>
+              <datalist id="barriosList"></datalist>
+            </div>
+            <div>
+              <label for="destino">Destino</label>
+              <input id="destino" list="barriosList" autocomplete="off" required>
+            </div>
+            <div class="row">
+              <label class="small">Preferencia</label>
+              <select id="pref">
+                <option value="fast">Más rápido</option>
+                <option value="cheap">Más barato</option>
+                <option value="fewTransfers">Menos transbordos</option>
+              </select>
+            </div>
+            <div class="row">
+              <button type="submit">Calcular rutas</button>
+              <button type="button" id="swapBtn" title="Intercambiar">🔁</button>
+            </div>
+          </form>
+
+          <div id="estimations" class="results" aria-live="polite"></div>
+          <div class="small" style="margin-top:.6rem">Guardadas: <span id="countFavs">0</span></div>
+        </section>
+
+        <aside class="card" aria-labelledby="mapTitle">
+          <h3 id="mapTitle">Mini-mapa</h3>
+          <div class="minimap" id="minimap"></div>
+
+          <h4>Alertas</h4>
+          <div id="alerts"></div>
+
+          <h4>Favoritas</h4>
+          <ul id="favsList" class="small"></ul>
+        </aside>
+      </section>
+
+      <section class="card" style="margin-top:1rem">
+        <h3>Detalles</h3>
+        <article id="detailArea">Seleccione una ruta para ver detalle.</article>
+      </section>
+    </main>
+
+    <footer class="small" role="contentinfo">
+      Hecho con ❤️ — PWA ligera • Offline cache • i18n básico
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

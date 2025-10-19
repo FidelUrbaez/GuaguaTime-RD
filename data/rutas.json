@@ -1,0 +1,7 @@
+[
+  {"id":"r1","origen":"Gazcue","destino":"Piantini","tipo":"carro público","tiempo":20,"costo":50},
+  {"id":"r2","origen":"Gazcue","destino":"Piantini","tipo":"guagua","tiempo":25,"costo":35},
+  {"id":"r3","origen":"Villa Juana","destino":"Los Mina","tipo":"concho","tiempo":30,"costo":40},
+  {"id":"r4","origen":"Los Mina","destino":"Villa Mella","tipo":"motoconcho","tiempo":15,"costo":70},
+  {"id":"r5","origen":"Los Prados","destino":"Bella Vista","tipo":"carro público","tiempo":10,"costo":30}
+]
